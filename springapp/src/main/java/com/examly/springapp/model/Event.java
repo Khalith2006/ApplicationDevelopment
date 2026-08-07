@@ -1,99 +1,87 @@
 package com.examly.springapp.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import javax.persistence.*;
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 import java.time.LocalDateTime;
-import java.util.HashSet;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 
-import javax.persistence.ElementCollection;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
 @Entity
-
+@Table(name = "events")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Event {
+
     @Id
-    @GeneratedValue(strategy=GenerationType.IDENTITY)
-    private Long id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long eventId;
+
+    @NotBlank(message = "Title is required")
+    @Column(nullable = false)
     private String title;
+
+    @Column(length = 1000)
     private String description;
-    private LocalDateTime dateTime;
-    private String organizerName;
+
+    @NotNull(message = "Event Date & Time is required")
+    @Column(nullable = false)
+    private LocalDateTime eventDateTime;
+
+    @NotBlank(message = "Event link is required")
+    @Column(nullable = false)
     private String eventLink;
 
-    @ElementCollection
-    private Set<String> attendees = new HashSet<>();
+    @NotBlank(message = "Category is required")
+    @Column(nullable = false)
+    private String category;
 
-    public Event(){
+    @NotBlank(message = "Status is required")
+    @Column(nullable = false)
+    private String status;
 
-    }
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "organizer_id", nullable = false)
+    @JsonIgnoreProperties({"createdEvents", "hibernateLazyInitializer", "handler"})
+    private User organizer; 
 
-    
- public Event(Long id, String title, String description, LocalDateTime dateTime,
-                 String organizerName, String eventLink, Set<String> attendees) {
-        this.id = id;
-        this.title = title;
-        this.description = description;
-        this.dateTime = dateTime;
-        this.organizerName = organizerName;
-        this.eventLink = eventLink;
-        this.attendees = attendees;
-    }
+    @Builder.Default
+    @OneToMany(mappedBy = "event", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Registration> registrations = new ArrayList<>();
 
-    public Long getId() {
-        return id;
-    }
+    @OneToOne(mappedBy = "event", cascade = CascadeType.ALL, orphanRemoval = true)
+    private LiveSession liveSession;
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    @Builder.Default
+    @OneToMany(mappedBy = "event", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Chat> chats = new ArrayList<>();
 
-    public String getTitle() {
-        return title;
-    }
+    @Builder.Default
+    @OneToMany(mappedBy = "event", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Poll> polls = new ArrayList<>();
 
-    public void setTitle(String title) {
-        this.title = title;
-    }
+    @Builder.Default
+    @OneToMany(mappedBy = "event", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Question> questions = new ArrayList<>();
 
-    public String getDescription() {
-        return description;
-    }
+    @Builder.Default
+    @OneToMany(mappedBy = "event", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Notification> notifications = new ArrayList<>();
 
-    public void setDescription(String description) {
-        this.description = description;
-    }
+    @Builder.Default
+    @OneToMany(mappedBy = "event", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Feedback> feedbacks = new ArrayList<>();
 
-    public LocalDateTime getDateTime() {
-        return dateTime;
-    }
-
-    public void setDateTime(LocalDateTime dateTime) {
-        this.dateTime = dateTime;
-    }
-
-    public String getOrganizerName() {
-        return organizerName;
-    }
-
-    public void setOrganizerName(String organizerName) {
-        this.organizerName = organizerName;
-    }
-
-    public String getEventLink() {
-        return eventLink;
-    }
-
-    public void setEventLink(String eventLink) {
-        this.eventLink = eventLink;
-    }
-
-    public Set<String> getAttendees() {
-        return attendees;
-    }
-
-    public void setAttendees(Set<String> attendees) {
-        this.attendees = attendees;
-    }
+    @OneToOne(mappedBy = "event", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Analytics analytics;
 }

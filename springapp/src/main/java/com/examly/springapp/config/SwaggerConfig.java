@@ -1,0 +1,34 @@
+package com.examly.springapp.config;
+
+import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.info.Contact;
+import io.swagger.v3.oas.models.security.SecurityScheme;
+import io.swagger.v3.oas.models.security.SecurityRequirement;
+import io.swagger.v3.oas.models.Components;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class SwaggerConfig {
+
+    @Bean
+    public OpenAPI customOpenAPI() {
+        return new OpenAPI()
+                .components(new Components()
+                        .addSecuritySchemes("bearer-jwt",
+                                new SecurityScheme()
+                                        .type(SecurityScheme.Type.HTTP)
+                                        .scheme("bearer")
+                                        .bearerFormat("JWT")
+                                        .description("JWT token from /api/auth/login")))
+                .addSecurityItem(new SecurityRequirement().addList("bearer-jwt"))
+                .info(new Info()
+                        .title("Virtual Event Hosting Platform API")
+                        .description("Complete REST API for managing virtual events with role-based access control")
+                        .version("1.0.0")
+                        .contact(new Contact()
+                                .name("Event Platform Team")
+                                .email("support@eventhostingplatform.com")));
+    }
+}

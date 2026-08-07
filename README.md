@@ -84,18 +84,77 @@ Virtual-Event-Hosting-Platform
 
 ---
 
+
+
 ## Backend Architecture
 
-```
+```text
 Client
-   │
-Controller
-   │
-Service
-   │
-Repository
-   │
+  │
+  ▼
+REST Controller
+  │
+  ▼
+Service Layer
+  │
+  ▼
+Repository Layer
+  │
+  ▼
 MySQL Database
 ```
 
+
 ---
+
+## Installation
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/Khalith2006/Virtual-Event-Hosting-Platform.git
+```
+
+### Backend
+
+```bash
+cd springapp
+mvn clean install
+mvn spring-boot:run
+```
+
+### Frontend
+
+```bash
+cd reactapp
+npm install
+npm start
+```
+
+---
+
+
+## Future Enhancements
+
+The following features can be added in future versions of the project:
+
+- Video meeting integration
+- Email notification support
+- Mobile application
+- Admin dashboard with advanced analytics
+
+---
+
+## Author
+
+**Mohammed Khalith O A**
+
+B.E. Computer Science and Engineering
+
+Sri Krishna College of Engineering and Technology
+
+---
+
+## License
+
+This project was developed for academic and learning purposes.
